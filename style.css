@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Inter:wght@300;400;600&display=swap');
+
+:root {
+    --neon-green: #39FF14;
+    --deep-black: #0a0a0a;
+    --card-bg: #161616;
+    --text-white: #ffffff;
+    --text-gray: #a0a0a0;
+    --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--deep-black);
+    color: var(--text-white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+/* --- MENÚ PREMIUM (Glassmorphism) --- */
+header {
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+}
+
+.logo {
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+}
+
+.logo img { height: 45px; margin-right: 12px; filter: drop-shadow(0 0 5px var(--neon-green)); }
+.highlight { color: var(--neon-green); text-transform: uppercase; }
+
+nav ul { list-style: none; display: flex; gap: 30px; }
+nav ul li a {
+    text-decoration: none;
+    color: var(--text-white);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition);
+}
+
+nav ul li a:hover { color: var(--neon-green); transform: translateY(-3px); }
+
+/* --- SECCIONES IMPACTANTES --- */
+section {
+    padding: 100px 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h2 {
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-size: 4rem;
+    line-height: 1;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    background: linear-gradient(to bottom, #fff 50%, #444);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+p {
+    color: var(--text-gray);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* --- IMÁGENES CON ESTILO --- */
+.img-full {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 20px;
+    filter: grayscale(30%) brightness(0.8);
+    transition: var(--transition);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.img-full:hover {
+    filter: grayscale(0%) brightness(1);
+    transform: scale(1.02);
+}
+
+.img-side {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+/* --- LAYOUTS DINÁMICOS --- */
+.flex-row { display: flex; align-items: center; gap: 60px; }
+.flex-row.reverse { flex-direction: row-reverse; }
+.text, .image { flex: 1; }
+
+.sport-list { list-style: none; }
+.sport-list li {
+    background: var(--card-bg);
+    margin-bottom: 15px;
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 5px solid var(--neon-green);
+    transition: var(--transition);
+}
+
+.sport-list li:hover { transform: translateX(10px); background: #222; }
+.sport-list li strong { color: var(--neon-green); display: block; margin-bottom: 5px; }
+
+/* --- GRID DE ESTADIOS (Cartas Modernas) --- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+figure {
+    background: var(--card-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+figure img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+figure:hover img { transform: scale(1.1); filter: blur(2px); }
+
+figcaption {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+    font-family: 'Big Shoulders Display', sans-serif;
+    font-size: 1.5rem;
+    color: var(--neon-green);
+}
+
+/* --- FOOTER --- */
+footer {
+    padding: 60px 0;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    background: #050505;
+}
+
+footer p { font-size: 0.9rem; letter-spacing: 2px; }
+
+/* --- RESPONSIVE --- */
+@media (max-width: 900px) {
+    .flex-row, .flex-row.reverse { flex-direction: column; text-align: center; }
+    h2 { font-size: 3rem; }
+    .header-container { flex-direction: column; gap: 20px; }
+}
